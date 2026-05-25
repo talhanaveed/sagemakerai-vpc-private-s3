@@ -1,0 +1,9 @@
+*.ts
+!*.d.ts
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# Local development files
+node_modules

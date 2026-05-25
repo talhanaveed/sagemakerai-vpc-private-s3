@@ -1,5 +1,34 @@
 # SageMaker Domain with Private S3 Access via VPC — Step-by-Step Guide
 
+## Option 1: Through AWS Cloud Development Kit (CDK)
+
+This project uses the AWS Cloud Development Kit (CDK) to define and deploy the necessary infrastructure. The CDK code is located in `lib/sagemaker-vpc-private-s3-stack.ts`.
+
+## Step 1: Setup
+
+* `npm install`   Install all the dependencies
+* `aws configure`   Configure your AWS credentials (region: ap-northeast-2)
+* `aws sts get-caller-identity`   Verify credentials are working
+
+## Step 2: Deploy
+* `cdk bootstrap aws://<ACCOUNT_ID>/<region>`   One-time setup per account/region
+* `cdk deploy`  deploy the stack
+
+The `cdk.json` file tells the CDK Toolkit how to execute your app.
+
+## Useful commands
+
+* `npm run build`   compile typescript to js
+* `npm run watch`   watch for changes and compile
+* `npm run test`    perform the jest unit tests
+* `npx cdk deploy`  deploy this stack to your default AWS account/region
+* `npx cdk diff`    compare deployed stack with current state
+* `npx cdk synth`   emits the synthesized CloudFormation template
+
+---
+
+## Option 2: AWS Console
+
 ## Prerequisites
 - An S3 bucket with public access disabled
 - AWS Console access with permissions to create VPC resources, IAM roles, and SageMaker domains
